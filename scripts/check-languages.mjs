@@ -16,7 +16,8 @@ export const mainOf = (html) => {
   if (a < 0 || b < a) throw new Error("no <main>");
   return html.slice(a + 6, b);
 };
-export const sourceHash = (englishHtml) => crypto.createHash("sha256").update(mainOf(englishHtml), "utf8").digest("hex");
+// the English's text, read with its line ends in one form, since a checkout may write either
+export const sourceHash = (englishHtml) => crypto.createHash("sha256").update(mainOf(englishHtml).replace(/\r\n/g, "\n"), "utf8").digest("hex");
 export const sourceMeta = (doc, hash) => `<meta name="cf-source" content="${doc}.html ${hash}">`;
 // each translated fragment names, on its first line, the English it was made from; the page carries that record, never
 // the English current at build time, so a fragment left behind by an English change reads as made from another English
