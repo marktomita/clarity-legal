@@ -18,19 +18,28 @@ export const mainOf = (html) => {
 };
 export const sourceHash = (englishHtml) => crypto.createHash("sha256").update(mainOf(englishHtml), "utf8").digest("hex");
 export const sourceMeta = (doc, hash) => `<meta name="cf-source" content="${doc}.html ${hash}">`;
+// each translated fragment names, on its first line, the English it was made from; the page carries that record, never
+// the English current at build time, so a fragment left behind by an English change reads as made from another English
+export const RECORD = /^<!-- cf-source (privacy|terms)\.html ([0-9a-f]{64}) -->\r?\n/;
+export const recordOf = (fragment, doc) => { const m = RECORD.exec(fragment); return m && m[1] === doc ? m[2] : null; };
 
 export const problemsOf = (read) => {
   const out = [];
   for (const doc of DOCS) {
     const en = read(`${doc}.html`);
     if (en == null) { out.push(`${doc}.html missing`); continue; }
-    const want = sourceMeta(doc, sourceHash(en));
+    const hash = sourceHash(en), want = sourceMeta(doc, hash);
     for (const { code, dir } of LANGS) {
       if (code === "en") continue;
+      const s = `src/${code}/${doc}.main.html`;
+      const frag = read(s);
+      if (frag == null) out.push(`${s} missing`);
+      else if (recordOf(frag, doc) !== hash) out.push(`${s} made from another English`);
       const f = `${code}/${doc}.html`;
       const page = read(f);
       if (page == null) { out.push(`${f} missing`); continue; }
       if (!page.includes(want)) out.push(`${f} made from another English`);
+      else if (frag != null && !page.includes(frag.replace(RECORD, "").trim().replace(/src="logo\.png"/g, 'src="../logo.png"'))) out.push(`${f} not built from its fragment`);
       if (!page.includes(`<html lang="${code}" dir="${dir}">`)) out.push(`${f} lang or dir wrong`);
       if (!page.includes("<main>")) out.push(`${f} has no <main>`);
     }
