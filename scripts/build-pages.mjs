@@ -16,7 +16,6 @@ const between = (s, a, b) => { const i = s.indexOf(a), j = s.indexOf(b, i + a.le
 const styleOf = (html) => between(html, "<style>", "</style>");
 const titleOf = (main) => (between(main, "<h1>", "</h1>") || "").replace(/<[^>]+>/g, "").trim();
 
-const NAV_CSS = ".langs{max-width:860px;margin:0 auto;padding:0 20px 48px;color:var(--muted);font-size:14px}.langs ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px}.langs li{margin:0}";
 // the open language is named as the current one, not as a link to itself
 const navOf = (doc, here, up) => `<nav class="langs" aria-label="Languages"><ul>${LANGS.map((l) => {
   if (l.code === here) return `<li aria-current="page" lang="${l.code}">${l.nativeName}</li>`;
@@ -39,8 +38,7 @@ const build = () => {
     const en = fs.readFileSync(enPath, "utf8");
     const style = styleOf(en);
     const enBody = en.slice(0, en.indexOf("</main>") + 7);
-    const enHead = en.includes(".langs{") ? enBody : enBody.replace("</style>", `${NAV_CSS}\n</style>`);
-    out.push([enPath, `${enHead}\n${navOf(doc, "en", "")}\n${PICK}\n</body>\n</html>\n`]);
+    out.push([enPath, `${enBody}\n${navOf(doc, "en", "")}\n${PICK}\n</body>\n</html>\n`]);
     for (const { code, dir } of LANGS) {
       if (code === "en") continue;
       const src = path.join(ROOT, "src", code, `${doc}.main.html`);
@@ -49,7 +47,7 @@ const build = () => {
       const made = recordOf(raw, doc);
       if (!made) throw new Error(`src/${code}/${doc}.main.html names no English it was made from; nothing written`);
       const main = raw.replace(RECORD, "").trim();
-      out.push([path.join(ROOT, code, `${doc}.html`), `<!doctype html>\n<html lang="${code}" dir="${dir}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${sourceMeta(doc, made)}\n<title>${titleOf(main)}</title>\n<link rel="icon" href="data:,">\n<link rel="alternate" hreflang="en" href="../${doc}.html?lang=en">\n<style>${style}${NAV_CSS}\n</style>\n</head>\n<body>\n<main>\n${main.replace(/src="logo\.png"/g, 'src="../logo.png"')}\n</main>\n${navOf(doc, code, "../")}\n</body>\n</html>\n`]);
+      out.push([path.join(ROOT, code, `${doc}.html`), `<!doctype html>\n<html lang="${code}" dir="${dir}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${sourceMeta(doc, made)}\n<title>${titleOf(main)}</title>\n<link rel="icon" href="data:,">\n<link rel="alternate" hreflang="en" href="../${doc}.html?lang=en">\n<style>${style}</style>\n</head>\n<body>\n<main>\n${main.replace(/src="logo\.png"/g, 'src="../logo.png"')}\n</main>\n${navOf(doc, code, "../")}\n</body>\n</html>\n`]);
     }
   }
   for (const [f, page] of out) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, page); }
