@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="cf-source" content="terms.html 22b4754c2bc209c1939720a16c30f113c6adf7b5c9522f54aaf0f1ebd570f1b5">
+<meta name="cf-source" content="terms.html 2d8589badb798f2bf596c0751026ccb17e1d2487c73117925117468b76da2da8">
 <title>Vilkår for brug af Clarity Finance</title>
 <link rel="icon" href="data:,">
 <link rel="alternate" hreflang="en" href="../terms.html?lang=en">
@@ -46,7 +46,7 @@ main a[href^="https:"]{white-space:nowrap}
 <p>Tjenesteudbyderen vælger, godkender, kontrollerer eller vedligeholder ikke nogen forbindelse til den AI-tjenesteudbyder, du vælger, og giver ingen erklæring eller garanti for, at en bestemt udbyder, et bestemt slutpunkt eller en bestemt model er kompatibel med eller fungerer korrekt i Applikationen. Du er ansvarlig for at beskytte din API-nøgle og for at overholde din valgte udbyders servicevilkår og politikker for acceptabel brug.</p>
 <p>AI-funktionerne kræver en aktiv internetforbindelse, bortset fra en model, du kører på din egen pc eller dit lokale netværk og bruger fra Windows-appen.</p>
 <p>I det omfang loven tillader det, kan Tjenesteudbyderen ikke holdes ansvarlig, hvis de ikke fungerer på grund af manglende internetforbindelse, problemer med netværkskonfiguration, forkerte indstillinger, ugyldige eller udløbne loginoplysninger eller en AI-tjeneste fra en tredjepart, der ikke er tilgængelig, ændres, prissættes eller ophører.</p>
-<p>Fra version 1.0.658 går AI-anmodninger, herunder din API-nøgle, direkte fra din enhed til den AI-tjeneste, du vælger: i Windows-appen fra Applikationen selv og i Claritys webapp fra din browser. De går ikke gennem nogen server, som Tjenesteudbyderen driver. I Windows-appen kan AI-tjenesten også ligge på en adresse på din egen pc eller dit lokale netværk; Claritys webapp accepterer kun https-adresser på det offentlige internet, og en AI-tjeneste, der ikke accepterer anmodninger fra en browser, kan i stedet bruges fra Windows-appen. Et svar, der tager længere end omkring fem minutter, mislykkes. Windows-appversioner og Claritys webapp før 1.0.658 sender AI-anmodninger, herunder din API-nøgle, gennem en proxy, som Tjenesteudbyderen driver, og som appen kalder Claritys relæ; relæet beholder ingen kopi af dem, og det holdt op med at svare den 22. december 2026, hvorefter disse Windows-appversioner beder dig om at opdatere.</p>
+<p>Fra version 1.0.658 går AI-anmodninger, herunder din API-nøgle, direkte fra din enhed til den AI-tjeneste, du vælger: i Windows-appen fra Applikationen selv og i Claritys webapp fra din browser. De går ikke gennem nogen server, som Tjenesteudbyderen driver. I Windows-appen kan AI-tjenesten også ligge på en adresse på din egen pc eller dit lokale netværk; Claritys webapp accepterer kun https-adresser på det offentlige internet, og en AI-tjeneste, der ikke accepterer anmodninger fra en browser, kan i stedet bruges fra Windows-appen. Et svar, der tager længere end omkring fem minutter, mislykkes. Windows-appversioner og Claritys webapp før 1.0.658 sender AI-anmodninger, herunder din API-nøgle, gennem en proxy, som Tjenesteudbyderen driver, og som appen kalder Claritys relæ; relæet beholder ingen kopi af dem, og det holdt op med at svare den 22. december 2026.</p>
 <p>En anmodning kan blive sendt én gang mere automatisk, højst én gang af hver af disse grunde: en analyse, hvis svar ikke kan læses, en afvisning af en af anmodningens indstillinger, et tomt svar fra en model, der brugte hele sin kvote, og en adresse angivet uden sti, som ikke findes. En anmodning, som din AI-tjeneste afviser som for stor, sendes automatisk igen med færre data, hver gang mindre, ned til kun totalerne. Hver anmodning kan bruge op til 16.384 outputtokens af din AI-kontos kvote og en ny afsendelse for mere plads op til 32.768, så én analyse eller chatbesked kan bruge mere end én anmodnings kvote.</p>
 <p>Tjenesteudbyderen har trukket det relæ tilbage, som versioner før 1.0.658 bruger; disse versioners AI-funktioner virker ikke længere, og resten af Applikationen påvirkes ikke.</p>
 
@@ -99,7 +99,7 @@ main a[href^="https:"]{white-space:nowrap}
 <p>Applikationen indeholder software med åben kildekode, såsom dens applikationsramme, biblioteker og ikonsæt. Hver af disse komponenter er licenseret under sin egen licens, og intet i disse vilkår begrænser de rettigheder, som disse licenser giver dig i disse komponenter.</p>
 
 <h2 id="share">Delingsknapper</h2>
-<p>Delingsknapperne i Indstillinger åbner det valgte sociale netværk eller den valgte beskedtjeneste, som har sine egne vilkår og politikker. Alt, hvad du slår op eller sender der, er dit og håndteres i henhold til den tjenestes vilkår; Tjenesteudbyderen har ingen kontrol over det.</p>
+<p>Delingsknapperne åbner det valgte sociale netværk eller den valgte beskedtjeneste, som har sine egne vilkår og politikker. Alt, hvad du slår op eller sender der, er dit og håndteres i henhold til den tjenestes vilkår; Tjenesteudbyderen har ingen kontrol over det.</p>
 
 <h2 id="language-currency">Sprog og valuta</h2>
 <p>Applikationen findes på en række sprog. Oversættelser leveres som en hjælp og kan være ufuldstændige eller upræcise; hvor en oversættelse og den engelske tekst afviger fra hinanden, gælder den engelske tekst.</p>
